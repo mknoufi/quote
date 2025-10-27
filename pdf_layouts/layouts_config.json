@@ -1,0 +1,22 @@
+{
+  "layouts": {
+    "layout_20251025_231345": {
+      "name": "NEW2",
+      "description": "No description",
+      "type": "custom",
+      "file": "layout_20251025_231345.json",
+      "created": "2025-10-25T23:13:45.540610",
+      "modified": "2025-10-25T23:13:45.540610"
+    },
+    "layout_20251025_231351": {
+      "name": "NEW2",
+      "description": "No description",
+      "type": "custom",
+      "file": "layout_20251025_231351.json",
+      "created": "2025-10-25T23:13:51.221222",
+      "modified": "2025-10-25T23:13:51.221222"
+    }
+  },
+  "default_layout": "layout_20251025_231345",
+  "last_updated": "2025-10-25T23:13:51.221222"
+}

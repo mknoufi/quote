@@ -1,0 +1,51 @@
+# Ignore Visual Studio files
+.vs/
+
+# Ignore Python virtual environments
+venv/
+__pycache__/
+*.pyc
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Ignore other temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# Ignore backup files
+*.bak
+*.old
+*.orig
+
+# Ignore compiled files
+*.o
+*.so
+*.out
+*.class
+*.dll
+*.exe
+*.pdb
+*.idb
+*.obj
+*.lib
+*.ilk
+*.exp
+*.pch
+*.res
+*.manifest
+*.suo
+*.user
+*.ncb
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+*.VC.db-shm
+*.VC.db-wal
+*.VC.opendb-shm
+*.VC.opendb-wal

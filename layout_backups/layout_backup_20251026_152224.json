@@ -1,0 +1,88 @@
+{
+  "version": "1.0",
+  "name": "Default Template",
+  "created_from": "auto_generated",
+  "created_at": "2025-10-26T15:17:48.232668",
+  "canvas_size": {
+    "width": 800,
+    "height": 1131
+  },
+  "pdf_size": {
+    "width": 595,
+    "height": 842
+  },
+  "elements": {
+    "company_name": {
+      "x": 50,
+      "y": 50,
+      "width": 200,
+      "height": 30
+    },
+    "company_address": {
+      "x": 50,
+      "y": 85,
+      "width": 200,
+      "height": 40
+    },
+    "quotation_title": {
+      "x": 350,
+      "y": 50,
+      "width": 195,
+      "height": 30
+    },
+    "quotation_number": {
+      "x": 350,
+      "y": 85,
+      "width": 195,
+      "height": 20
+    },
+    "quotation_date": {
+      "x": 350,
+      "y": 110,
+      "width": 195,
+      "height": 20
+    },
+    "customer_name": {
+      "x": 50,
+      "y": 150,
+      "width": 250,
+      "height": 20
+    },
+    "customer_address": {
+      "x": 50,
+      "y": 175,
+      "width": 250,
+      "height": 40
+    },
+    "items_table": {
+      "x": 50,
+      "y": 240,
+      "width": 495,
+      "height": 300
+    },
+    "subtotal": {
+      "x": 400,
+      "y": 560,
+      "width": 145,
+      "height": 20
+    },
+    "tax": {
+      "x": 400,
+      "y": 585,
+      "width": 145,
+      "height": 20
+    },
+    "total": {
+      "x": 400,
+      "y": 610,
+      "width": 145,
+      "height": 25
+    },
+    "terms_conditions": {
+      "x": 50,
+      "y": 660,
+      "width": 495,
+      "height": 80
+    }
+  }
+}

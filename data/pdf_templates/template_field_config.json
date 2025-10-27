@@ -1,0 +1,76 @@
+{
+  "company_info": {
+    "company_name": {
+      "enabled": false,
+      "label": "Company Name"
+    },
+    "company_address": {
+      "enabled": false,
+      "label": "Company Address"
+    },
+    "company_contact": {
+      "enabled": false,
+      "label": "Contact Info"
+    }
+  },
+  "quotation_info": {
+    "quotation_title": {
+      "enabled": true,
+      "label": "Quotation Title"
+    },
+    "quotation_number": {
+      "enabled": true,
+      "label": "Quotation Number"
+    },
+    "quotation_date": {
+      "enabled": true,
+      "label": "Date"
+    }
+  },
+  "customer_info": {
+    "customer_name": {
+      "enabled": true,
+      "label": "Customer Name"
+    },
+    "customer_address": {
+      "enabled": true,
+      "label": "Customer Address"
+    },
+    "customer_contact": {
+      "enabled": true,
+      "label": "Customer Contact"
+    }
+  },
+  "content": {
+    "items_table": {
+      "enabled": true,
+      "label": "Items Table"
+    },
+    "subtotal": {
+      "enabled": true,
+      "label": "Subtotal"
+    },
+    "tax": {
+      "enabled": true,
+      "label": "Tax"
+    },
+    "total": {
+      "enabled": true,
+      "label": "Total"
+    }
+  },
+  "footer": {
+    "terms_conditions": {
+      "enabled": true,
+      "label": "Terms & Conditions"
+    },
+    "signature": {
+      "enabled": false,
+      "label": "Signature"
+    },
+    "logo": {
+      "enabled": false,
+      "label": "Logo"
+    }
+  }
+}

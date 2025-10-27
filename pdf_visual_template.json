@@ -1,0 +1,239 @@
+{
+  "version": "3.0",
+  "mode": "all_elements",
+  "canvas_size": {
+    "width": 800,
+    "height": 1131
+  },
+  "pdf_size": {
+    "width": 595,
+    "height": 842
+  },
+  "elements": {
+    "company_name": {
+      "label": "Company Name",
+      "x_ratio": 0.0625,
+      "y_ratio": 0.04420866489832007,
+      "font": "Times-Roman",
+      "size": 16,
+      "color": "#000000",
+      "visible": true
+    },
+    "company_address": {
+      "label": "Company Address",
+      "x_ratio": 0.0625,
+      "y_ratio": 0.06631299734748011,
+      "font": "Helvetica",
+      "size": 10,
+      "color": "#333333",
+      "visible": true
+    },
+    "company_contact": {
+      "label": "Company Contact",
+      "x_ratio": 0.0625,
+      "y_ratio": 0.07957559681697612,
+      "font": "Helvetica",
+      "size": 10,
+      "color": "#333333",
+      "visible": true
+    },
+    "company_email": {
+      "label": "Company Email",
+      "x_ratio": 0.0625,
+      "y_ratio": 0.09283819628647215,
+      "font": "Helvetica",
+      "size": 10,
+      "color": "#0066CC",
+      "visible": true
+    },
+    "company_gst": {
+      "label": "GST Number",
+      "x_ratio": 0.0625,
+      "y_ratio": 0.10610079575596817,
+      "font": "Helvetica",
+      "size": 10,
+      "color": "#333333",
+      "visible": true
+    },
+    "logo": {
+      "label": "Company Logo",
+      "x_ratio": 0.8125,
+      "y_ratio": 0.026525198938992044,
+      "font": "Helvetica",
+      "size": 12,
+      "color": "#000000",
+      "visible": true
+    },
+    "quotation_title": {
+      "label": "Quotation Title",
+      "x_ratio": 0.3125,
+      "y_ratio": 0.15915119363395225,
+      "font": "Helvetica-Bold",
+      "size": 18,
+      "color": "#000000",
+      "visible": true
+    },
+    "quotation_number": {
+      "label": "Quotation Number",
+      "x_ratio": 0.0625,
+      "y_ratio": 0.1945181255526083,
+      "font": "Helvetica-Bold",
+      "size": 12,
+      "color": "#CC0000",
+      "visible": true
+    },
+    "quotation_date": {
+      "label": "Date",
+      "x_ratio": 0.0625,
+      "y_ratio": 0.21220159151193635,
+      "font": "Helvetica",
+      "size": 11,
+      "color": "#000000",
+      "visible": true
+    },
+    "validity": {
+      "label": "Validity",
+      "x_ratio": 0.0625,
+      "y_ratio": 0.22546419098143236,
+      "font": "Helvetica",
+      "size": 10,
+      "color": "#666666",
+      "visible": true
+    },
+    "payment_terms": {
+      "label": "Payment Terms",
+      "x_ratio": 0.0625,
+      "y_ratio": 0.23872679045092837,
+      "font": "Helvetica",
+      "size": 10,
+      "color": "#666666",
+      "visible": true
+    },
+    "customer_name": {
+      "label": "Customer Name",
+      "x_ratio": 0.0625,
+      "y_ratio": 0.28293545534924847,
+      "font": "Helvetica-Bold",
+      "size": 12,
+      "color": "#000000",
+      "visible": true
+    },
+    "customer_address": {
+      "label": "Customer Address",
+      "x_ratio": 0.0625,
+      "y_ratio": 0.3006189213085765,
+      "font": "Helvetica",
+      "size": 10,
+      "color": "#333333",
+      "visible": true
+    },
+    "customer_contact": {
+      "label": "Customer Contact",
+      "x_ratio": 0.0625,
+      "y_ratio": 0.3138815207780725,
+      "font": "Helvetica",
+      "size": 10,
+      "color": "#333333",
+      "visible": true
+    },
+    "customer_email": {
+      "label": "Customer Email",
+      "x_ratio": 0.0625,
+      "y_ratio": 0.3271441202475685,
+      "font": "Helvetica",
+      "size": 10,
+      "color": "#0066CC",
+      "visible": true
+    },
+    "items_header": {
+      "label": "Items Table Header",
+      "x_ratio": 0.0625,
+      "y_ratio": 0.3713527851458886,
+      "font": "Helvetica-Bold",
+      "size": 11,
+      "color": "#FFFFFF",
+      "visible": true
+    },
+    "items_table": {
+      "label": "Items Table",
+      "x_ratio": 0.0625,
+      "y_ratio": 0.3890362511052166,
+      "font": "Helvetica",
+      "size": 10,
+      "color": "#000000",
+      "visible": true
+    },
+    "subtotal": {
+      "label": "Subtotal",
+      "x_ratio": 0.625,
+      "y_ratio": 0.618921308576481,
+      "font": "Helvetica",
+      "size": 11,
+      "color": "#000000",
+      "visible": true
+    },
+    "tax": {
+      "label": "Tax/GST",
+      "x_ratio": 0.625,
+      "y_ratio": 0.636604774535809,
+      "font": "Helvetica",
+      "size": 11,
+      "color": "#000000",
+      "visible": true
+    },
+    "discount": {
+      "label": "Discount",
+      "x_ratio": 0.625,
+      "y_ratio": 0.654288240495137,
+      "font": "Helvetica",
+      "size": 11,
+      "color": "#CC0000",
+      "visible": true
+    },
+    "grand_total": {
+      "label": "Grand Total",
+      "x_ratio": 0.625,
+      "y_ratio": 0.6808134394341291,
+      "font": "Helvetica-Bold",
+      "size": 14,
+      "color": "#000000",
+      "visible": true
+    },
+    "terms_conditions": {
+      "label": "Terms & Conditions",
+      "x_ratio": 0.0625,
+      "y_ratio": 0.7515473032714411,
+      "font": "Helvetica",
+      "size": 9,
+      "color": "#666666",
+      "visible": true
+    },
+    "notes": {
+      "label": "Notes",
+      "x_ratio": 0.0625,
+      "y_ratio": 0.8399646330680813,
+      "font": "Helvetica-Oblique",
+      "size": 9,
+      "color": "#666666",
+      "visible": true
+    },
+    "signature": {
+      "label": "Signature",
+      "x_ratio": 0.625,
+      "y_ratio": 0.8841732979664014,
+      "font": "Helvetica",
+      "size": 10,
+      "color": "#000000",
+      "visible": true
+    },
+    "footer": {
+      "label": "Footer",
+      "x_ratio": 0.3125,
+      "y_ratio": 0.9549071618037135,
+      "font": "Helvetica",
+      "size": 8,
+      "color": "#999999",
+      "visible": true
+    }
+  }
+}

@@ -1,0 +1,63 @@
+#Order of the parameters (Each parameter is separated by the character ^)
+#========================================================================
+#Field name, Field Value, Font, Font Size, Left Margin, Top Margin, Bold, Italic, Underline, Alignment, Length, Position, Format
+#
+#Common Settings parameters (Each parameter is separated by the character ^)
+#============================================================================
+#Scroll Backward, Eject Lines, Page Height, Lines Per Page, Min. Lines Per Page, Lines Between Pages, Printing Format, Port/Form, Width, Height, Paper Size, LandScape, Invoice Form path
+#
+#Position Settings Parameters (Each parameter is separated by the character ^)
+#=============================================================================
+#Invoice Header, Page Header, Details, Page Footer, Invoice Footer
+#
+# IH - Invoice Header
+# PH - Page Header
+# DT - Details
+# PF - Page Footer
+# IF - Invoice Footer
+# CS - Common Settings
+# PS - Position Settings
+#
+<PS>^0^0^161^480^717
+<CS>^0^0^0^21^0^0^Windows^^850^0^A4^False^\\Server\d\Polosys ERP 7.0\PrintDesigns\NEW SI LOCAL\NEW A4.jpg^8^^^^^^^^^^^^
+<START IH>
+<STOP IH>
+<START PH>
+VoucherPrefix^VoucherPrefix^Calibri^10^19.5^15^True^False^False^Left^9^Page Header^NONE^
+VoucherNumber^VoucherNumber^Calibri^10^30.5^15^True^False^False^Left^10^Page Header^NONE^
+PartyName^PartyName^Calibri^10^91.8333333333333^15^True^False^False^Left^40^Page Header^NONE^
+MobilePhone^MobilePhone^Calibri^10^91.6666666666667^16.4166666666667^True^False^False^Left^12^Page Header^NONE^
+TransactionDate^TransactionDate^Calibri^10^19.5^16.5^True^False^False^Left^20^Page Header^dd-MMM-yyyy^
+SalesManName^SalesManName^Calibri^10^19.5^18^True^False^False^Left^25^Page Header^NONE^
+Address1^Address1^Calibri^10^91.6666666666667^19.5833333333333^True^False^False^Left^40^Page Header^NONE^
+<STOP PH>
+<START DT>
+SlNo^SlNo^Calibri^8^3^26.6666666666667^True^False^False^Left^3^Detail^NONE^
+ProductName^ProductName^Calibri^8^7.5^26.6666666666667^True^False^False^Left^40^Detail^NONE^
+HSNCode^HSNCode^Calibri^8^52.6666666666667^26.6666666666667^True^False^False^Left^8^Detail^NONE^
+Quantity^Quantity^Calibri^8^57^26.6666666666667^True^False^False^Right Justify^6^Detail^###0.0^
+UnitPrice^UnitPrice^Calibri^8^63.6666666666667^26.6666666666667^True^False^False^Right Justify^7^Detail^###0.0^
+MRP^MRP^Calibri^8^68.5^26.6666666666667^True^False^False^Right Justify^10^Detail^###0.0^
+NetValue^NetValue^Calibri^8^78.1666666666667^26.6666666666667^True^False^False^Right Justify^10^Detail^###0.0^
+CGSTPerc^CGSTPerc^Calibri^8^93.3333333333333^26.6666666666667^True^False^False^Right Justify^4^Detail^###^
+CGST^CGST^Calibri^8^98^26.6666666666667^True^False^False^Right Justify^6^Detail^###0.00^
+SGSTPerc^SGSTPerc^Calibri^8^106.666666666667^26.6666666666667^True^False^False^Right Justify^4^Detail^###^
+SGST^SGST^Calibri^8^110.5^26.6666666666667^True^False^False^Right Justify^6^Detail^###0.00^
+NetAmount^NetAmount^Calibri^8^122.833333333333^26.75^True^False^False^Right^10^Detail^###0.0^
+IGST^IGST^Calibri^8^111.666666666667^3841.16666666667^True^False^False^Left^6^Detail^NONE^
+<STOP DT>
+<START PF>
+<STOP PF>
+<START IF>
+Sum of Qty^Sum of Qty^Calibri^8^57^67^True^False^False^Right Justify^6^Report Footer^###0.0^
+Sum of Gross^Sum of Gross^Calibri^8^59.3333333333333^67^True^False^False^Right Justify^10^Report Footer^###0.0^
+Sum of MRP^Sum of MRP^Calibri^8^68.6666666666667^67^True^False^False^Right Justify^10^Report Footer^###0.0^
+Sum of CGST^Sum of CGST^Calibri^8^90.3333333333333^67^True^False^False^Right Justify^10^Report Footer^###0.00^
+Sum of SGST^Sum of SGST^Calibri^8^105^67^True^False^False^Right Justify^10^Report Footer^###0.00^
+AmountInWords^AmountInWords^Calibri^10^31.3333333333333^68.6666666666667^True^False^False^Left^60^Report Footer^NONE^
+Sum of NetAmt^Sum of NetAmt^Calibri^11^107^69^True^False^False^Right Justify^11^Report Footer^###0.00^
+SRAmount^SRAmount^Calibri^11^107^71.6666666666667^True^False^False^Right Justify^11^Report Footer^###0.00^
+BillDiscount^BillDiscount^Calibri^11^107^74.5^True^False^False^Right Justify^11^Report Footer^###0.00^
+LoyaltyRedeem^LoyaltyRedeem^Calibri^11^107^77.5^True^False^False^Right Justify^11^Report Footer^###0.00^
+NetGrandTotal^NetGrandTotal^Calibri^11^107^80.4166666666667^True^False^False^Right Justify^11^Report Footer^###0.00^
+<STOP IF>

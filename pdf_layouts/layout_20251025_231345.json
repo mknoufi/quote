@@ -1,0 +1,91 @@
+{
+  "elements": [
+    {
+      "name": "total_amount",
+      "x": 482,
+      "y": 881,
+      "width": 260,
+      "height": 30
+    },
+    {
+      "name": "quote_number",
+      "x": 513,
+      "y": 202,
+      "width": 151,
+      "height": 18
+    },
+    {
+      "name": "quote_date",
+      "x": 512,
+      "y": 227,
+      "width": 151,
+      "height": 18
+    },
+    {
+      "name": "validity_period",
+      "x": 512,
+      "y": 252,
+      "width": 151,
+      "height": 18
+    },
+    {
+      "name": "payment_terms",
+      "x": 510,
+      "y": 278,
+      "width": 151,
+      "height": 18
+    },
+    {
+      "name": "customer_details",
+      "x": 38,
+      "y": 218,
+      "width": 339,
+      "height": 87
+    },
+    {
+      "name": "items_table",
+      "x": 33,
+      "y": 344,
+      "width": 714,
+      "height": 431
+    },
+    {
+      "name": "subtotal",
+      "x": 487,
+      "y": 786,
+      "width": 260,
+      "height": 30
+    },
+    {
+      "name": "tax_amount",
+      "x": 486,
+      "y": 820,
+      "width": 260,
+      "height": 26
+    },
+    {
+      "name": "discount_amount",
+      "x": 486,
+      "y": 851,
+      "width": 260,
+      "height": 26
+    },
+    {
+      "name": "amount_in_words",
+      "x": 110,
+      "y": 865,
+      "width": 407,
+      "height": 56
+    },
+    {
+      "name": "terms_conditions",
+      "x": 29,
+      "y": 784,
+      "width": 417,
+      "height": 80
+    }
+  ],
+  "template": {
+    "preview_path": "D:\\test app\\lavanya_quotation_app_v3\\templates\\preview.png"
+  }
+}

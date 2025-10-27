@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Layout Editor</title>
+  <style>
+    body { font-family: Inter, Segoe UI, Arial, sans-serif; margin: 0; background: #0b1020; color: #e8eefc; }
+    header { padding: 12px 16px; background: #121a36; border-bottom: 1px solid #1d2750; display: flex; align-items: center; gap: 12px; }
+    header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+    header .muted { opacity: .7; font-size: 12px; }
+    .toolbar { padding: 8px 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: #0f1730; border-bottom: 1px solid #1d2750; }
+    .toolbar button, .toolbar select, .toolbar input[type="number"] { background: #1a244b; color: #e8eefc; border: 1px solid #2a3773; border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+    .toolbar button:hover { background: #213061; }
+    .toolbar .spacer { flex: 1; }
+    #wrap { padding: 16px; }
+    #canvasWrap { position: relative; display: inline-block; box-shadow: 0 10px 30px rgba(0,0,0,.35); border: 1px solid #1d2750; border-radius: 10px; overflow: hidden; background: #0c132b; }
+    #gridOverlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; background-size: 50px 50px; background-image:
+      linear-gradient(to right, rgba(180,198,255,.15) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(180,198,255,.15) 1px, transparent 1px);
+      display: none; }
+    footer { padding: 12px 16px; color: #9ab1ff; font-size: 12px; opacity: .8; }
+    .tag { background: #223066; padding: 2px 6px; border-radius: 6px; border: 1px solid #33468f; font-size: 11px; }
+    .ok { color: #6fff9a; }
+    .warn { color: #ffd36f; }
+    .err { color: #ff7b7b; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Layout Editor</h1>
+    <span class="muted">Drag and resize elements on your letterhead</span>
+  </header>
+  <div class="toolbar">
+    <label><input type="checkbox" id="showGrid" /> Show Grid</label>
+    <label>Grid Size <input type="number" id="gridSize" value="50" min="5" max="200" step="5" style="width:72px"/></label>
+    <label><input type="checkbox" id="snap" /> Snap to Grid</label>
+    <span class="spacer"></span>
+    <label class="tag" style="padding:6px 8px;">Upload BG <input type="file" id="bgFile" accept="image/*" style="background:transparent;border:none;color:#e8eefc"/></label>
+    <button id="zoomOut" title="Zoom Out">-</button>
+    <span id="zoomPct" class="tag">100%</span>
+    <button id="zoomIn" title="Zoom In">+</button>
+    <button id="zoomFit" title="Fit to page">Fit</button>
+    <label class="tag" style="padding:6px 8px;">Snap Preset
+      <select id="snapPreset">
+        <option value="5">5</option>
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="25">25</option>
+        <option value="50" selected>50</option>
+        <option value="100">100</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="guides" /> Guidelines</label>
+    <label><input type="checkbox" id="lockAspect" /> Lock Aspect</label>
+    <button id="bringFront">Bring Front</button>
+    <button id="sendBack">Send Back</button>
+    <select id="elementSelect"><option value="">Select element…</option></select>
+    <button id="hide">Hide</button>
+    <button id="reset">Reset</button>
+    <button id="save" title="Save to advanced_element_settings.json">Save</button>
+    <button id="export" title="Download layout JSON">Export</button>
+    <label class="tag" style="padding:6px 8px;">Import <input type="file" id="importFile" accept="application/json" style="background:transparent;border:none;color:#e8eefc"/></label>
+  </div>
+  <div id="wrap">
+    <div id="canvasWrap">
+      <canvas id="c"></canvas>
+      <div id="gridOverlay"></div>
+    </div>
+  </div>
+  <footer>
+    <span id="status" class="tag">Ready</span>
+  </footer>
+
+<script>
+(async function(){
+  const statusEl = document.getElementById('status');
+  const elementSelect = document.getElementById('elementSelect');
+  const showGrid = document.getElementById('showGrid');
+  const gridSize = document.getElementById('gridSize');
+  const snapPreset = document.getElementById('snapPreset');
+  const snap = document.getElementById('snap');
+  const gridOverlay = document.getElementById('gridOverlay');
+  const canvasEl = document.getElementById('c');
+  const zoomIn = document.getElementById('zoomIn');
+  const zoomOut = document.getElementById('zoomOut');
+  const zoomPct = document.getElementById('zoomPct');
+  const zoomFit = document.getElementById('zoomFit');
+  const guides = document.getElementById('guides');
+  const lockAspect = document.getElementById('lockAspect');
+
+  function setStatus(msg, cls=''){
+    statusEl.textContent = msg; statusEl.className = 'tag ' + cls;
+  }
+
+  async function loadData(){
+    const res = await fetch('/load');
+    if(!res.ok){ throw new Error('Load failed'); }
+    return res.json();
+  }
+
+  function buildLabel(name){
+    return name.replace(/_/g,' ').replace(/\b\w/g, c=>c.toUpperCase());
+  }
+
+  const data = await loadData();
+  const cw = data.canvas?.width || 794;
+  const ch = data.canvas?.height || 1123;
+  canvasEl.width = cw; canvasEl.height = ch;
+
+  const canvas = new fabric.Canvas('c', {
+    backgroundColor: 'transparent',
+    selection: true,
+    preserveObjectStacking: true
+  });
+
+  // Zoom & Pan
+  let currentZoom = 1;
+  function updateZoomLabel(){ zoomPct.textContent = Math.round(currentZoom*100) + '%'; }
+  function setZoom(z){
+    currentZoom = Math.max(0.2, Math.min(4, z));
+    canvas.setZoom(currentZoom);
+    updateZoomLabel();
+    canvas.renderAll();
+  }
+  zoomIn.addEventListener('click', () => setZoom(currentZoom + 0.1));
+  zoomOut.addEventListener('click', () => setZoom(currentZoom - 0.1));
+  zoomFit.addEventListener('click', () => {
+    const wrap = document.getElementById('canvasWrap');
+    const margin = 24;
+    const scaleX = (wrap.clientWidth - margin) / cw;
+    const scaleY = (window.innerHeight - 240) / ch;
+    setZoom(Math.max(0.2, Math.min(scaleX, scaleY, 2)));
+    canvas.centerObjectH && canvas.centerObjectH();
+  });
+  canvas.on('mouse:wheel', function(opt){
+    const delta = opt.e.deltaY; setZoom(currentZoom + (delta < 0 ? 0.1 : -0.1)); opt.e.preventDefault(); opt.e.stopPropagation();
+  });
+  let isPanning = false;
+  canvas.on('mouse:down', function(opt){ if(opt.e.spaceKey){ isPanning = true; canvas.setCursor('grabbing'); } });
+  canvas.on('mouse:move', function(opt){ if(isPanning){ const e = opt.e; const vpt = canvas.viewportTransform; vpt[4] += e.movementX; vpt[5] += e.movementY; canvas.requestRenderAll(); }});
+  canvas.on('mouse:up', function(){ isPanning = false; canvas.setCursor('default'); });
+  window.addEventListener('keydown', (e)=>{ if(e.code==='Space') { e.preventDefault(); e.spaceKey = true; }});
+  window.addEventListener('keyup', (e)=>{ if(e.code==='Space') { e.spaceKey = false; }});
+
+  // Background image
+  function setBackground(){
+    if(data.background?.has && data.background?.url){
+      // cache-bust to avoid stale image after upload
+      const url = data.background.url + '?t=' + Date.now();
+      fabric.Image.fromURL(url, img => {
+        img.set({ left: 0, top: 0, selectable: false, evented: false });
+        img.scaleToWidth(cw);
+        canvas.setBackgroundImage(img, canvas.renderAll.bind(canvas));
+      }, { crossOrigin: 'anonymous' });
+    }
+  }
+  setBackground();
+
+  // Build elements
+  const objectsByName = new Map();
+  (data.elements||[]).forEach(el => {
+    const rect = new fabric.Rect({
+      left: el.x || 0,
+      top: el.y || 0,
+      width: el.width || 100,
+      height: el.height || 40,
+      fill: 'rgba(0,100,255,0.15)',
+      stroke: '#0064ff',
+      strokeWidth: 1,
+      name: el.name,
+      hasControls: true,
+      selectable: true
+    });
+    // Text label
+    const label = new fabric.Text(buildLabel(el.name), {
+      left: rect.left + 6,
+      top: rect.top + 6,
+      fontSize: 12,
+      fill: '#ffffff',
+      backgroundColor: 'rgba(0,0,0,0.45)',
+      selectable: false,
+      evented: false,
+      textBaseline: 'alphabetic'
+    });
+    const group = new fabric.Group([rect, label], {
+      left: rect.left, top: rect.top,
+      name: el.name
+    });
+    canvas.add(group);
+    objectsByName.set(el.name, group);
+    const opt = document.createElement('option');
+    opt.value = el.name; opt.textContent = buildLabel(el.name);
+    elementSelect.appendChild(opt);
+  });
+
+  // Grid
+  function updateGrid(){
+    gridOverlay.style.display = showGrid.checked ? 'block' : 'none';
+    const size = Math.max(5, Math.min(200, parseInt(gridSize.value||snapPreset.value||50,10)));
+    gridOverlay.style.width = cw + 'px';
+    gridOverlay.style.height = ch + 'px';
+    gridOverlay.style.backgroundSize = size + 'px ' + size + 'px';
+  }
+  showGrid.addEventListener('change', updateGrid);
+  gridSize.addEventListener('change', updateGrid);
+  snapPreset.addEventListener('change', ()=>{ gridSize.value = snapPreset.value; updateGrid(); });
+  updateGrid();
+
+  // Snap to grid on object move/scale
+  function snapVal(v, step){ return Math.round(v/step)*step; }
+  canvas.on('object:moving', (e)=>{
+    const obj = e.target; if(!snap.checked) return;
+    const step = Math.max(5, parseInt(gridSize.value||snapPreset.value||50,10));
+    obj.left = snapVal(obj.left, step);
+    obj.top = snapVal(obj.top, step);
+  });
+  canvas.on('object:scaling', (e)=>{
+    const obj = e.target; if(!snap.checked) return;
+    const step = Math.max(5, parseInt(gridSize.value||snapPreset.value||50,10));
+    const sx = snapVal(obj.scaleX, 0.05);
+    const sy = snapVal(obj.scaleY, 0.05);
+    if(lockAspect.checked){
+      const s = Math.max(0.1, Math.min(sx, sy));
+      obj.scaleX = s; obj.scaleY = s;
+    } else {
+      obj.scaleX = Math.max(0.1, sx);
+      obj.scaleY = Math.max(0.1, sy);
+    }
+  });
+
+  // Keyboard nudges
+  window.addEventListener('keydown', (e)=>{
+    const obj = canvas.getActiveObject(); if(!obj) return;
+    const step = e.shiftKey ? 10 : 1;
+    let moved = false;
+    if(e.key === 'ArrowLeft'){ obj.left -= step; moved = true; }
+    if(e.key === 'ArrowRight'){ obj.left += step; moved = true; }
+    if(e.key === 'ArrowUp'){ obj.top -= step; moved = true; }
+    if(e.key === 'ArrowDown'){ obj.top += step; moved = true; }
+    if(moved){ e.preventDefault(); canvas.requestRenderAll(); }
+  });
+
+  // Select element from dropdown
+  elementSelect.addEventListener('change', ()=>{
+    const name = elementSelect.value;
+    if(objectsByName.has(name)){
+      const obj = objectsByName.get(name);
+      canvas.setActiveObject(obj); canvas.renderAll();
+    }
+  });
+
+  // Bring front / send back / hide
+  document.getElementById('bringFront').addEventListener('click', ()=>{
+    const obj = canvas.getActiveObject(); if(!obj) return;
+    obj.bringToFront(); canvas.renderAll();
+  });
+  document.getElementById('sendBack').addEventListener('click', ()=>{
+    const obj = canvas.getActiveObject(); if(!obj) return;
+    obj.sendToBack(); canvas.renderAll();
+  });
+  document.getElementById('hide').addEventListener('click', ()=>{
+    const obj = canvas.getActiveObject(); if(!obj) return;
+    obj.visible = false; canvas.discardActiveObject(); canvas.renderAll();
+  });
+  document.getElementById('reset').addEventListener('click', ()=>{
+    location.reload();
+  });
+
+  // Save
+  async function save(){
+    const payload = { elements: [] };
+    canvas.getObjects().forEach(obj => {
+      if(!obj.visible) return;
+      const name = obj.name || (obj?._objects?.[0]?.name) || '';
+      if(!name) return;
+      // If grouped, width/height need to consider scale
+      const bounds = obj.getBoundingRect(true);
+      payload.elements.push({
+        name,
+        x: Math.max(0, Math.round(bounds.left)),
+        y: Math.max(0, Math.round(bounds.top)),
+        width: Math.max(10, Math.round(bounds.width)),
+        height: Math.max(10, Math.round(bounds.height))
+      });
+    });
+    const res = await fetch('/save', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+    if(res.ok){ setStatus('Saved successfully', 'ok'); } else { setStatus('Save failed', 'err'); }
+  }
+  document.getElementById('save').addEventListener('click', save);
+
+  // Export layout
+  document.getElementById('export').addEventListener('click', ()=>{
+    const payload = { elements: [] };
+    canvas.getObjects().forEach(obj => {
+      if(!obj.visible) return;
+      const name = obj.name || (obj?._objects?.[0]?.name) || '';
+      if(!name) return;
+      const bounds = obj.getBoundingRect(true);
+      payload.elements.push({ name, x: Math.round(bounds.left), y: Math.round(bounds.top), width: Math.round(bounds.width), height: Math.round(bounds.height) });
+    });
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'layout_export.json'; a.click();
+    URL.revokeObjectURL(a.href);
+    setStatus('Exported', 'ok');
+  });
+
+  // Import layout
+  document.getElementById('importFile').addEventListener('change', async (e)=>{
+    const file = e.target.files?.[0]; if(!file) return;
+    try{
+      const formData = new FormData();
+      formData.append('file', file);
+      const res = await fetch('/import', { method:'POST', body: formData});
+      const result = await res.json();
+      if(res.ok && result.ok){
+        setStatus(`Imported ${result.imported} elements`, 'ok');
+        location.reload();
+      } else {
+        setStatus(result.error || 'Import failed', 'err');
+      }
+    }catch(err){ setStatus('Import failed', 'err'); }
+  });
+
+  // Upload background
+  document.getElementById('bgFile').addEventListener('change', async (e)=>{
+    const file = e.target.files?.[0];
+    if(!file){ return; }
+    setStatus('Uploading background…');
+    const fd = new FormData();
+    fd.append('file', file);
+    try{
+      const res = await fetch('/upload_bg', { method: 'POST', body: fd });
+      const out = await res.json();
+      if(out.ok){
+        setStatus('Background updated', 'ok');
+        // Update data flags and redraw background
+        data.background = { has: true, url: '/bg' };
+        setBackground();
+      } else {
+        setStatus('Upload failed: ' + (out.error||'unknown'), 'err');
+      }
+    }catch(err){
+      setStatus('Upload failed', 'err');
+    }
+  });
+
+  setStatus('Loaded', 'ok');
+
+  // Guidelines overlay
+  function drawGuides(){
+    // remove existing guide lines
+    canvas.getObjects('line').filter(l=>l.__guide).forEach(l=>canvas.remove(l));
+    if(!guides.checked) { canvas.renderAll(); return; }
+    const color = '#ffde59'; const opts = { stroke: color, selectable:false, evented:false }; 
+    // margins 40px
+    const m = 40;
+    const lines = [
+      new fabric.Line([m,0,m,ch], opts), new fabric.Line([cw-m,0,cw-m,ch], opts),
+      new fabric.Line([0,m,cw,m], opts), new fabric.Line([0,ch-m,cw,ch-m], opts),
+      // midlines
+      new fabric.Line([cw/2,0,cw/2,ch], {...opts, strokeDashArray:[4,4]}),
+      new fabric.Line([0,ch/2,cw,ch/2], {...opts, strokeDashArray:[4,4]})
+    ];
+    lines.forEach(l=>{ l.__guide = true; canvas.add(l); l.sendToBack(); });
+    canvas.renderAll();
+  }
+  guides.addEventListener('change', drawGuides);
+})();
+</script>
+</body>
+</html>

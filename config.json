@@ -1,0 +1,19 @@
+{
+    "currency": "\u00e2\u201a\u00b9",
+    "default_validity": "30 Days",
+    "default_payment_terms": "100% Advance",
+    "default_tax_pct": 0.0,
+    "default_discount_pct": 0.0,
+    "company_name": "Lavanya Emart",
+    "signature_label": "Authorized Signatory",
+    "header_image": "assets\\header_custom.jpg",
+    "backup_enabled": true,
+    "backup_secondary_path": "",
+    "backup_retention": 30,
+    "logo": "assets\\logo_custom.png",
+    "address": "Haimek plaza,Balussery mukk,\nBalussery,673612",
+    "gst_number": "32AAIFE6821F1ZQ",
+    "phone": "9645404042",
+    "email": "emartbalussery@gmail.com",
+    "website": ""
+}

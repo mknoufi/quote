@@ -1,0 +1,36 @@
+# Core Framework
+streamlit==1.32.0  # ?? IMPORTANT: Version locked for canvas compatibility
+pandas>=2.0.0
+numpy>=1.24.0
+
+# PDF Generation
+reportlab>=4.0.0
+pypdf>=3.17.0
+num2words>=0.5.12
+
+# Image Processing
+Pillow>=7.1.0,<11  # ?? IMPORTANT: Must be <11 for Streamlit 1.32.0 compatibility
+
+# Database
+# SQLite is built-in to Python
+
+# Canvas & Drawing (CRITICAL VERSIONS)
+streamlit-drawable-canvas==0.9.3  # ?? Must match Streamlit 1.32.0
+
+# UI Enhancements
+streamlit-extras>=0.4.0
+plotly>=5.24.0
+
+# File Handling
+openpyxl>=3.1.0  # Excel export
+python-dotenv>=1.0.0  # Environment variables
+
+# Utilities
+typing-extensions>=4.9.0
+
+# Optional: Advanced Features
+# sentry-sdk>=1.40.0  # Error tracking (optional)
+
+# Development/Testing (optional)
+# pytest>=7.4.0
+# pytest-cov>=4.1.0

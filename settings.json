@@ -1,0 +1,75 @@
+{
+  "currency": "?",
+  "default_validity": "30 Days",
+  "default_payment_terms": "100% Advance",
+  "default_tax": 18.0,
+  "default_discount_pct": 0.0,
+  "company_name": "Lavanya Emart",
+  "signature_label": "Authorized Signatory",
+  "header_image": "assets\\header_custom.png",
+  "backup_enabled": true,
+  "backup_secondary_path": "",
+  "backup_retention": 30,
+  "default_template_id": null,
+  "template_mode": "auto",
+  "default_document_template": "default",
+  "default_tax_pct": 18.0,
+  "logo": "assets\\logo_custom.png",
+  "address": "Your Company Address",
+  "gst_number": "32AAIFE6821F1ZQ",
+  "phone": "+91-1234567890",
+  "email": "info@lavanyaemart.com",
+  "website": "www.lavanyaemart.com",
+  "background_image": "template.jpg",
+  "background_pdf": "template.pdf",
+  "use_template_positions": true,
+  "positions": {
+    "company_name": [
+      25,
+      265
+    ],
+    "address": [
+      25,
+      255
+    ],
+    "quote_number": [
+      25,
+      235
+    ],
+    "quote_date": [
+      25,
+      227
+    ],
+    "valid_until": [
+      25,
+      219
+    ],
+    "client_block": [
+      120,
+      235
+    ],
+    "table_area": [
+      20,
+      80,
+      170,
+      120
+    ]
+  },
+  "bank_name": "State Bank of India",
+  "account_name": "Lavanya Emart",
+  "account_number": "123456789012",
+  "ifsc_code": "SBIN0001234",
+  "bank_branch": "Balussery Branch",
+  "custom_template": "assets\\custom_template.pdf",
+  "erpnext_url": "",
+  "erpnext_api_key": "",
+  "erpnext_api_secret": "",
+  "enable_erp_sync": false,
+  "gst_no": "22AAAAA0000A1Z5",
+  "email_config": {
+    "from_email": "your-email@gmail.com",
+    "password": "your-app-password",
+    "smtp_server": "smtp.gmail.com",
+    "smtp_port": 587
+  }
+}
